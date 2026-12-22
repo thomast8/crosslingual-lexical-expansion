@@ -1,36 +1,94 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word in context · Thomas Tiotto</title>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-lingual query expansion · Thomas Tiotto</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#112e32;font:16px/1.5 system-ui}main{width:min(900px,90%);margin:auto;padding:32px 0}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{border-bottom:1px solid #b7c8c0;padding-bottom:16px;font-size:14px}h1{font:normal clamp(40px,7vw,70px)/1.05 Georgia;margin:45px 0 12px;letter-spacing:-.04em}p{margin:8px 0 18px}a{color:#09665e}label,small{font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.11em}input,button,select{font:inherit;border:1px solid #afc5bb;background:white;border-radius:7px;padding:10px;color:inherit}input{flex:1;min-width:0;font-size:18px;width:100%}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#06776b;background:#e5f6e6}button{font-size:14px}#ex{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 24px}article{background:#103c3b;color:white;border-radius:14px;padding:25px;margin:18px 0}article small{color:#b8ebce}h2{font:normal 34px Georgia;margin:8px 0 20px}.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.terms div{border-top:1px solid #54807d;padding-top:12px;font-size:19px}.terms small{display:block;margin-bottom:6px}.track{height:6px;background:#d7dfdb;border-radius:3px;margin:6px 0 14px}.track div{background:#008779;height:100%;border-radius:3px}details{padding:14px 0;border-top:1px solid #c5d3ce;margin:18px 0}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid #b7c8c0;border-bottom:none;padding-top:18px}#ex button[aria-pressed=true]{background:#d7efdf;border-color:#15675f}@media(max-width:590px){.terms{grid-template-columns:1fr}article{padding:18px}main{padding-top:20px}input{flex-basis:100%}h1{margin-top:25px}}
+*{box-sizing:border-box}body{margin:0;background:#fafaf7;color:#17273b;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1090px,92%);margin:auto;padding:24px 0 36px}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{border-bottom:1px solid #c3cbd0;padding-bottom:14px;font-size:14px}nav{justify-content:flex-start;gap:18px}h1,h2,figcaption,.intro{font-family:Georgia,serif}h1{font-size:clamp(33px,4.6vw,54px);line-height:1.07;font-weight:400;margin:30px 0 8px;letter-spacing:-.035em}h2{font-size:28px;line-height:1.25;margin:5px 0 12px;font-weight:normal}.intro{font-size:20px;color:#415269}p{margin:6px 0 18px}a{color:#006961;text-underline-offset:4px}button,input{font:inherit;color:inherit;border-radius:5px;background:white;border:1px solid #bfcad3}button{cursor:pointer;padding:6px 14px;font-size:15px}button:hover{background:#e9f2f4}button[aria-pressed=true]{background:#153958;color:white;border-color:#153958}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c56d26;outline-offset:3px}small,label,.eyebrow{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#4a6078}#tabs,#ex,.chips{display:flex;gap:7px;flex-wrap:wrap}#tabs{margin:20px 0 12px}#tabs button{text-transform:capitalize}figure{background:#fff;border:1px solid #c9d1d8;padding:21px 26px;border-radius:9px;margin:0}input{width:100%;padding:9px 13px;margin:7px 0 9px;font-size:19px;background:#f8fafc}#ex button,.subtle{font-size:14px;padding:5px 9px}#ex button[aria-pressed=true]{background:#e2f3ee;color:#00594e;border-color:#58978d}#graph{margin:16px 0 8px;border-block:1px solid #dae0e4;padding:13px 0}svg{width:100%;display:block}svg text{font-family:inherit}svg .lab{letter-spacing:1.3px;font:600 12px ui-monospace,monospace;fill:#52637b}svg .main{font-weight:600}svg .edge{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .44s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){svg .edge{animation:none;stroke-dashoffset:0}}figcaption{font-size:17px;line-height:1.5}#result{overflow-wrap:anywhere}.note{color:#52637b;font-size:14px;margin-top:10px}.zone{padding:32px 0 16px;border-top:1px solid #c9d1d8;margin-top:32px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid #c9d1d8;padding:19px;border-radius:7px}.card h3{font:normal 21px/1.4 Georgia;margin:0 0 15px}.chip{padding:3px 8px;background:#eef2f7;border-radius:4px;font:14px/1.45 ui-monospace,monospace}.hit{background:#d6f2e9;color:#005d51}.miss{background:#ffead6;color:#8a3a12}.bars{display:grid;grid-template-columns:80px 1fr 52px;gap:7px;align-items:center;font:13px ui-monospace,monospace;margin:8px 0 16px}.track{background:#f0f3f6;height:9px}.track i{background:#567ba9;display:block;height:100%}.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.matrix table{border-spacing:4px;width:100%;text-align:center;font-variant-numeric:tabular-nums}.matrix td{padding:12px 6px;border-radius:3px}.matrix th{font:13px ui-monospace,monospace;color:#52637b}.matrix caption{font-weight:600}footer{border-top:1px solid #c9d1d8;border-bottom:none;padding-top:18px;margin-top:24px}details{padding:16px 0}summary{cursor:pointer;font-weight:600}details p{max-width:830px;margin-top:10px}@media(max-width:780px){.matrix,.grid{grid-template-columns:1fr}figure{padding:14px}main{padding-top:14px}#tabs button{padding:6px 10px}nav{gap:12px}h1{margin-top:22px}.intro{font-size:18px}#ex button{text-align:left}input{font-size:16px}.card{padding:14px}.row{gap:6px}#graph{padding:7px 0}.matrix{gap:15px}.matrix td{padding:8px}}
 </style>
-<main><header><b>Thomas Tiotto</b><span>Cross-lingual query expansion</span></header>
-<h1>One word, two meanings.</h1><p>Change the words around an English term and see how the search terms change in three languages.</p>
-<div class="row"><label for="query">English query</label><select id="word" aria-label="Choose a word"></select></div>
-<input id="query" maxlength="180" autocomplete="off" style="margin-top:10px"><div id="ex"></div>
-<section aria-live="polite"><article id="result"></article><div id="scores"></div></section>
-<details><summary>How does the ranking work?</summary><p>This lightweight demo compares words in your query with a small, curated vocabulary for each meaning. It ranks meanings by cosine similarity between binary word vectors. Scores indicate overlap, not probabilities. Ties stay unresolved.</p><p>The original research pipeline uses contextual GTE embeddings, ConceptNet Numberbatch and multilingual WordNet links. This illustration uses a smaller vocabulary and no model downloads. All queries stay in your browser.</p></details>
-<footer><span>Independent research · Thomas Tiotto</span><a href="/source" download="query-expansion.html">Download demo source</a></footer></main>
+<main><header><b>Thomas Tiotto, PhD</b><nav><a href="#traces">Recorded outputs</a><a href="#study">Evaluation</a><a href="https://github.com/thomast8/crosslingual-lexical-expansion">GitHub ↗</a></nav></header>
+<h1>Cross-lingual query expansion</h1><p class="intro">How does <i>bank</i> become <i>banca</i> in one sentence and <i>riva</i> in another?</p>
+<div id="tabs" role="group" aria-label="Target word"></div>
+<figure><div class="row"><label for="query">Edit the English query</label><button class="subtle" id="switch">Swap context ⇄</button></div>
+<input id="query" maxlength="180" autocomplete="off" spellcheck="false">
+<div id="ex" role="group" aria-label="Example sentences"></div>
+<div id="graph"></div>
+<figcaption id="result" aria-live="polite"></figcaption>
+<div class="note">Interactive illustration · Six target words · Local word overlap scores · No query leaves your browser</div></figure>
+<details><summary>How the illustration differs from the full pipeline</summary>
+<p>The illustration ranks two curated meanings by cosine similarity between binary vectors for the query context and each meaning’s vocabulary. It shows the words that contributed. Equal scores leave the sense unresolved. The values are similarities, not probabilities.</p>
+<p>The <a href="https://github.com/thomast8/crosslingual-lexical-expansion/blob/main/app/cle_v2/similarity.py">Python implementation</a> ranks WordNet senses by a weighted mean of four cosine similarities. It compares both the sentence and the target word with each sense, using GTE and ConceptNet Numberbatch. It retrieves linked terms across languages and uses vector neighbours to fill lexical gaps.</p></details>
+<section class="zone" id="traces"><span class="eyebrow">Figure 2 · Recorded pipeline outputs</span><h2>When context gets lost in translation</h2>
+<p>These two saved runs used the full pipeline. The bars show the four highest token weights from sparse encoding. The chips show the complete expansion returned for each sentence.</p><div id="records" class="grid"></div>
+<p class="note">The financial query yielded <b>banca</b> and <b>banque</b>. The river query returned <b>banchina</b> but also retained <b>banque</b>, the wrong French sense. The illustration above shows the intended distinction.</p></section>
+<section class="zone" id="study"><span class="eyebrow">Figure 3 · Parameter sweep</span><h2>Translation quality across nine configurations</h2>
+<p>Each run processed 160 multilingual inputs. These panels show mean GPT-4o mini ratings for English queries only. Darker cells indicate higher scores on a common scale.</p>
+<div class="matrix" id="heat"></div><p class="note">Rows vary α and columns vary β, the two similarity weights. Ratings ranged from 1 to 5, with missing translations scored zero where applicable. German WordNet lacked some cross-language links at the time. These ratings measure translation quality, not retrieval accuracy.</p></section>
+<footer><span>Thomas Tiotto · Independent research</span><a href="/source" download="query-expansion.html">Download the interactive figure ↓</a></footer></main>
 <script>
+
 const senses={
-bank:[["River bank","Fishing on the river bank","river stream shore water flood lake fishing erosion muddy steep canal","riva · sponda","rive · berge","Ufer · Flussufer"],["Financial institution","Apply for a bank loan","money credit cash loan mortgage finance financial deposit account savings interest transfer card","banca · istituto di credito","banque · établissement bancaire","Bank · Kreditinstitut"]],
+bank:[["River bank","Fishing on the river bank","river shore shoreline stream waterside canoe water boats fishing flood lake boat trees sandy creek wet grass picnic walking stream shore water flood lake fishing erosion muddy steep canal","riva · sponda","rive · berge","Ufer · Flussufer"],["Financial institution","Apply for a bank loan","money credit cash loan mortgage finance financial debit deposit savings atm mortgage lending currency pay bills salary credit interest loan investor deposit account savings interest transfer card","banca · istituto di credito","banque · établissement bancaire","Bank · Kreditinstitut"]],
 crane:[["Lifting equipment","A crane lifting steel beams","construction building site steel lifting lift heavy load tower beams operator","gru · autogru","grue · grue de chantier","Kran · Baukran"],["Wading bird","A crane nesting in wetlands","bird nesting wetlands wings feather migration lake flock flying marsh","gru · gru cenerina","grue · grue cendrée","Kranich · Graukranich"]],
 bass:[["Low musical range","Play bass guitar on stage","music instrument guitar sound song play strings stage band jazz notes","basso · basso elettrico","basse · guitare basse","Bass · Bassgitarre"],["Fish","Fishing for sea bass","sea water fishing fish catch lake rod bait cook grilled ocean","branzino · spigola","bar · loup de mer","Wolfsbarsch · Seebarsch"]],
 port:[["Network endpoint","Open TCP port on server","network server tcp udp open firewall socket internet computer connection localhost","porta · porta di rete","port · port réseau","Port · Netzwerkport"],["Harbour","Cargo ship entering the port","sea ocean ship boats dock harbour cargo container ferry cruise terminal","porto · scalo","port · port maritime","Hafen · Seehafen"]],
 mouse:[["Computer peripheral","Wireless mouse for laptop","wireless usb laptop computer keyboard screen click cursor bluetooth gaming","mouse · mouse per computer","souris · souris informatique","Maus · Computermaus"],["Rodent","A mouse in a kitchen trap","animal trap cheese rodent house kitchen tail wild field pet nest","topo · topolino","souris · souris domestique","Maus · Hausmaus"]],
 seal:[["Marine mammal","A seal swimming in the ocean","animal ocean sea pup swimming water coast flippers beach wild arctic","foca · foca comune","phoque · phoque commun","Robbe · Seehund"],["Leak barrier","Replace a leaking rubber seal","rubber replace leaking leak gasket pipe door waterproof window oil valve","guarnizione · tenuta","joint · joint étanche","Dichtung · Dichtring"]]};
-const el=id=>document.getElementById(id),q=el('query'),w=el('word');
+const el=id=>document.getElementById(id),q=el('query');
 function rank(word,query){
  const tokens=new Set(query.toLowerCase().match(/[a-z]+/g)||[]);tokens.delete(word);
- return senses[word].map(s=>{let terms=s[2].split(' '),hits=terms.filter(t=>tokens.has(t));return {s,hits,score:hits.length/Math.sqrt(Math.max(1,tokens.size)*terms.length)}}).sort((a,b)=>b.score-a.score)
+ return senses[word].map(s=>{let terms=[...new Set(s[2].split(' '))],hits=terms.filter(t=>tokens.has(t));return {s,hits,score:hits.length/Math.sqrt(Math.max(1,tokens.size)*terms.length)}}).sort((a,b)=>b.score-a.score)
 }
-function examples(){el('ex').replaceChildren();for(const s of senses[w.value]){let b=document.createElement('button');b.textContent=s[1];b.onclick=()=>{q.value=s[1];render()};el('ex').append(b)}}
-function render(){
- const words=q.value.toLowerCase().match(/[a-z]+/g)||[],target=words.find(x=>Object.hasOwn(senses,x));
- if(target&&target!==w.value){w.value=target;examples()}
- for(let b of el('ex').children)b.setAttribute('aria-pressed',String(b.textContent===q.value));
- const [a,b]=rank(w.value,q.value);
- el('result').innerHTML=!target?'Include one of these words in your query — '+Object.keys(senses).join(', '):a.score===b.score?'Add more context for “'+target+'” or choose an example above.':'<small>'+target+' / selected meaning</small><h2>'+a.s[0]+'</h2><div class="terms">'+['Italian','French','German'].map((l,i)=>'<div><small>'+l+'</small>'+a.s[i+3]+'</div>').join('')+'</div>';
- el('scores').innerHTML=!target?'':[a,b].map(x=>'<div class="row"><b>'+x.s[0]+'</b><span>'+x.score.toFixed(3)+'</span></div><div class="track"><div style="width:'+100*x.score+'%"></div></div>'+(x.hits.length?'<p>Matched '+x.hits.join(' · ')+'</p>':'')).join('');
+
+const [records,study]=[[{"document":"I took my money to the bank yesterday.","language":"en","sparse_embeddings":{"bank":2.466796875,"money":2,"my":1.4033203125,"yesterday":1.3134765625,"i":1.2392578125,"took":1.095703125},"expanded_words":["I","1","i","Moi","took","portare","abholen","prendre","bank","banca","Bank","banque","money","soldi","monnaie","yesterday","ieri","gestern","hier"]},{"document":"The river bank was full of boats.","language":"en","sparse_embeddings":{"river":2.22265625,"bank":2.203125,"boats":1.5445963541666667,"full":1.4482421875,"was":1.18359375},"expanded_words":["boats","bateau","river","fiume","rivière","bank","banchina","banque","full","pieno","voll","plein"]}],[[3.900763358778626,2.6030534351145036,1.9618320610687023],[3.6950354609929077,2.5390070921985815,1.7801418439716312],[3.4656488549618323,2.732824427480916,1.6793893129770991],[3.8333333333333335,2.8636363636363638,1.7575757575757576],[4.048,2.808,2.056],[4.040322580645161,2.903225806451613,1.7741935483870968],[3.6785714285714284,2.7357142857142858,1.6857142857142857],[3.8161764705882355,2.6838235294117645,1.8308823529411764],[3.4402985074626864,2.779850746268657,1.791044776119403]]];
+let word='bank',index=0;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const box=(x,y,w,h,bg,border)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+bg+'" stroke="'+border+'" rx="7"/>';
+const tx=(x,y,t,size=16,col='#18304a',cls='',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" class="'+cls+'" fill="'+col+'">'+esc(t)+'</text>';
+const link=(x,y,u,v,active,vertical=false)=>'<path fill="none" stroke="'+(active?'#128776':'#cbd4df')+'" stroke-width="'+(active?3:1.5)+'" class="'+(active?'edge':'')+'" pathLength="1" marker-end="url(#'+(active?'arrow':'muted')+')" d="M'+x+','+y+' C'+(vertical?[x,(y+v)/2,u,(y+v)/2]:[(x+u)/2,y,(x+u)/2,v])+','+u+','+v+'"/>';
+function diagram(){
+ const compact=el('graph').clientWidth<720, width=compact?350:1000,height=compact?510:282;
+ const words=q.value.toLowerCase().match(/[a-z]+/g)||[],present=words.includes(word);
+ const rows=rank(word,present?q.value:''),win=rows[0],ok=present&&win.score>rows[1].score;
+ let paths='',nodes='',labels='',teal='#00695c';
+ const defs='<defs>'+['arrow','muted'].map((id,i)=>'<marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="'+(i?'#cbd4df':'#128776')+'"/></marker>').join('')+'</defs>';
+ const focus=compact?[65,29,220,70]:[8,99,216,90],cx=focus[0]+focus[2]/2;
+ labels+=tx(cx,15,'01   TARGET + CONTEXT',12,'','lab');
+ nodes+=box(...focus,'#edf3fb','#9bb6d7')+tx(cx,focus[1]+(compact?29:37),word,23,'#164377','main');
+ let cues=rows.flatMap(a=>a.hits).slice(0,3).join(' · ');
+ nodes+=tx(cx,focus[1]+(compact?53:65),cues.length>25?cues.slice(0,23)+'…':cues||'No matching context',14,'#305586');
+ labels+=tx(compact?175:471,compact?132:15,'02   CANDIDATE SENSES',12,'','lab');
+ let start;
+ senses[word].forEach((s,i)=>{
+ const r=rows.find(a=>a.s===s),on=ok&&r===win;
+ const [x,y,w,h]=compact?[3+176*i,157,168,90]:[342,51+i*119,258,87];
+ paths+=compact?link(175,99,x+w/2,y-3,on,true):link(224,144,x-4,y+h/2,on);
+ nodes+=box(x,y,w,h,on?'#e5f6ef':'#f6f7fa',on?'#138575':'#c6d0dc');
+ nodes+=tx(x+w/2,y+28,s[0],compact?14:17,on?teal:'#475870','main')+tx(x+w/2,y+51,'cos θ = '+r.score.toFixed(3),14,on?teal:'#586a80');
+ nodes+=box(x+16,y+65,w-32,6,'#dbe4e8','none')+box(x+16,y+65,(w-32)*r.score,6,on?'#168c77':'#8394a7','none');
+ if(on)start=compact?[x+w/2,y+h]:[x+w,y+h/2];
+ });
+ labels+=tx(compact?195:859,compact?305:15,'03   EXPANDED TERMS',12,'','lab');
+ if(compact&&ok)paths+=link(...start,14,320,true,true)+'<path d="M14 320 V476" stroke="#128776" stroke-width="2" fill="none"/>';
+ ['IT','FR','DE'].forEach((l,i)=>{
+ const [x,y,w,h]=compact?[36,319+i*65,310,52]:[721,40+i*81,274,64];
+ if(ok)paths+=compact?link(14,y+h/2,x-3,y+h/2,true):link(...start,x-4,y+h/2,true);
+ nodes+=box(x,y,w,h,'#fff',ok?'#76b6aa':'#cdd6e2')+tx(x+24,y+h/2+5,l,13,teal,'main')+tx(x+48,y+h/2+5,ok?win.s[i+3]:'—',compact?15:16,'#14344a','','start')
+ });
+ el('graph').innerHTML='<svg role="img" aria-label="Query context, cosine similarity by sense and multilingual terms" viewBox="0 0 '+width+' '+height+'">'+defs+paths+nodes+labels+'</svg>';
+ el('result').innerHTML='<b>Figure 1.</b> '+(!present?'Type a query containing '+Object.keys(senses).join(', ')+'.':!ok?'The context does not distinguish the two senses. Add a clue or choose an example.':'The context '+win.hits.map(h=>'<b>'+esc(h)+'</b>').join(', ')+' favours <i>'+win.s[0].toLowerCase()+'</i>. '+(compact?'':'Follow the green path to the Italian, French and German terms.'));
+ if(ok)index=senses[word].indexOf(win.s);
+ for(const b of el('ex').children)b.setAttribute('aria-pressed',String(b.textContent===q.value));
 }
-for(let x of Object.keys(senses))w.add(new Option(x,x));
-w.onchange=()=>{q.value=senses[w.value][0][1];examples();render()};q.oninput=render;w.onchange();
+function choose(key,i=0,keep=false){
+ word=key;index=i;
+ for(const b of el('tabs').children)b.setAttribute('aria-pressed',String(b.textContent===key));
+ el('ex').replaceChildren();
+ senses[key].forEach((s,n)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>{index=n;q.value=s[1];diagram()};el('ex').append(b)});
+ if(!keep)q.value=senses[key][i][1];diagram()
+}
+for(const key of Object.keys(senses)){let b=document.createElement('button');b.id='tab-'+key;b.textContent=key;b.onclick=()=>choose(key);el('tabs').append(b)}
+el('switch').onclick=()=>choose(word,1-index);
+q.oninput=()=>{let words=q.value.toLowerCase().match(/[a-z]+/g)||[],k=words.find(t=>Object.hasOwn(senses,t));if(k&&k!==word)choose(k,0,true);else diagram()};
+window.addEventListener('resize',diagram);choose('bank');
+el('records').innerHTML=records.map((r,i)=>'<article class="card"><h3>“'+r.document+'”</h3><small>Sparse token weights</small><div class="bars">'+Object.entries(r.sparse_embeddings).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,t])=>'<span>'+k+'</span><div class="track"><i style="width:'+t/2.5*100+'%"></i></div><span>'+t.toFixed(2)+'</span>').join('')+'</div><small>Expanded terms</small><div class="chips">'+r.expanded_words.map(t=>'<span class="chip '+(i&&t==='banque'?'miss':['banca','banque','banchina'].includes(t)?'hit':'')+'">'+t+'</span>').join('')+'</div></article>').join('');
+el('heat').innerHTML=['French','Italian','German'].map((lang,j)=>'<table><caption>English → '+lang+'</caption><thead><tr><th>α / β</th><th>0</th><th>0.5</th><th>1</th></tr></thead><tbody>'+[0,0.5,1].map((a,i)=>'<tr><th>'+a+'</th>'+study.slice(i*3,i*3+3).map(row=>'<td style="background:rgba(0,100,87,'+(row[j]/5)+');color:'+(row[j]>3.2?'white':'#0d2531')+'">'+row[j].toFixed(2)+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('');
 </script></html>
