@@ -1,0 +1,7 @@
+build==1.1.1
+mkdocs==1.5.3
+mkdocs-ivory==0.4.6
+mkdocstrings[python]==0.24.1
+pre-commit==3.7.0
+pytest==8.1.1
+ruff==0.3.4

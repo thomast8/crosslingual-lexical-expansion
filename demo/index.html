@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word in context · Thomas Tiotto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#112e32;font:16px/1.5 system-ui}main{width:min(900px,90%);margin:auto;padding:32px 0}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{border-bottom:1px solid #b7c8c0;padding-bottom:16px;font-size:14px}h1{font:normal clamp(40px,7vw,70px)/1.05 Georgia;margin:45px 0 12px;letter-spacing:-.04em}p{margin:8px 0 18px}a{color:#09665e}label,small{font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.11em}input,button,select{font:inherit;border:1px solid #afc5bb;background:white;border-radius:7px;padding:10px;color:inherit}input{flex:1;min-width:0;font-size:18px;width:100%}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#06776b;background:#e5f6e6}button{font-size:14px}#ex{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 24px}article{background:#103c3b;color:white;border-radius:14px;padding:25px;margin:18px 0}article small{color:#b8ebce}h2{font:normal 34px Georgia;margin:8px 0 20px}.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.terms div{border-top:1px solid #54807d;padding-top:12px;font-size:19px}.terms small{display:block;margin-bottom:6px}.track{height:6px;background:#d7dfdb;border-radius:3px;margin:6px 0 14px}.track div{background:#008779;height:100%;border-radius:3px}details{padding:14px 0;border-top:1px solid #c5d3ce;margin:18px 0}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid #b7c8c0;border-bottom:none;padding-top:18px}#ex button[aria-pressed=true]{background:#d7efdf;border-color:#15675f}@media(max-width:590px){.terms{grid-template-columns:1fr}article{padding:18px}main{padding-top:20px}input{flex-basis:100%}h1{margin-top:25px}}
+</style>
+<main><header><b>Thomas Tiotto</b><span>Cross-lingual query expansion</span></header>
+<h1>One word, two meanings.</h1><p>Change the words around an English term and see how the search terms change in three languages.</p>
+<div class="row"><label for="query">English query</label><select id="word" aria-label="Choose a word"></select></div>
+<input id="query" maxlength="180" autocomplete="off" style="margin-top:10px"><div id="ex"></div>
+<section aria-live="polite"><article id="result"></article><div id="scores"></div></section>
+<details><summary>How does the ranking work?</summary><p>This lightweight demo compares words in your query with a small, curated vocabulary for each meaning. It ranks meanings by cosine similarity between binary word vectors. Scores indicate overlap, not probabilities. Ties stay unresolved.</p><p>The original research pipeline uses contextual GTE embeddings, ConceptNet Numberbatch and multilingual WordNet links. This illustration uses a smaller vocabulary and no model downloads. All queries stay in your browser.</p></details>
+<footer><span>Independent research · Thomas Tiotto</span><a href="/source" download="query-expansion.html">Download demo source</a></footer></main>
+<script>
+const senses={
+bank:[["River bank","Fishing on the river bank","river stream shore water flood lake fishing erosion muddy steep canal","riva · sponda","rive · berge","Ufer · Flussufer"],["Financial institution","Apply for a bank loan","money credit cash loan mortgage finance financial deposit account savings interest transfer card","banca · istituto di credito","banque · établissement bancaire","Bank · Kreditinstitut"]],
+crane:[["Lifting equipment","A crane lifting steel beams","construction building site steel lifting lift heavy load tower beams operator","gru · autogru","grue · grue de chantier","Kran · Baukran"],["Wading bird","A crane nesting in wetlands","bird nesting wetlands wings feather migration lake flock flying marsh","gru · gru cenerina","grue · grue cendrée","Kranich · Graukranich"]],
+bass:[["Low musical range","Play bass guitar on stage","music instrument guitar sound song play strings stage band jazz notes","basso · basso elettrico","basse · guitare basse","Bass · Bassgitarre"],["Fish","Fishing for sea bass","sea water fishing fish catch lake rod bait cook grilled ocean","branzino · spigola","bar · loup de mer","Wolfsbarsch · Seebarsch"]],
+port:[["Network endpoint","Open TCP port on server","network server tcp udp open firewall socket internet computer connection localhost","porta · porta di rete","port · port réseau","Port · Netzwerkport"],["Harbour","Cargo ship entering the port","sea ocean ship boats dock harbour cargo container ferry cruise terminal","porto · scalo","port · port maritime","Hafen · Seehafen"]],
+mouse:[["Computer peripheral","Wireless mouse for laptop","wireless usb laptop computer keyboard screen click cursor bluetooth gaming","mouse · mouse per computer","souris · souris informatique","Maus · Computermaus"],["Rodent","A mouse in a kitchen trap","animal trap cheese rodent house kitchen tail wild field pet nest","topo · topolino","souris · souris domestique","Maus · Hausmaus"]],
+seal:[["Marine mammal","A seal swimming in the ocean","animal ocean sea pup swimming water coast flippers beach wild arctic","foca · foca comune","phoque · phoque commun","Robbe · Seehund"],["Leak barrier","Replace a leaking rubber seal","rubber replace leaking leak gasket pipe door waterproof window oil valve","guarnizione · tenuta","joint · joint étanche","Dichtung · Dichtring"]]};
+const el=id=>document.getElementById(id),q=el('query'),w=el('word');
+function rank(word,query){
+ const tokens=new Set(query.toLowerCase().match(/[a-z]+/g)||[]);tokens.delete(word);
+ return senses[word].map(s=>{let terms=s[2].split(' '),hits=terms.filter(t=>tokens.has(t));return {s,hits,score:hits.length/Math.sqrt(Math.max(1,tokens.size)*terms.length)}}).sort((a,b)=>b.score-a.score)
+}
+function examples(){el('ex').replaceChildren();for(const s of senses[w.value]){let b=document.createElement('button');b.textContent=s[1];b.onclick=()=>{q.value=s[1];render()};el('ex').append(b)}}
+function render(){
+ const words=q.value.toLowerCase().match(/[a-z]+/g)||[],target=words.find(x=>Object.hasOwn(senses,x));
+ if(target&&target!==w.value){w.value=target;examples()}
+ for(let b of el('ex').children)b.setAttribute('aria-pressed',String(b.textContent===q.value));
+ const [a,b]=rank(w.value,q.value);
+ el('result').innerHTML=!target?'Include one of these words in your query — '+Object.keys(senses).join(', '):a.score===b.score?'Add more context for “'+target+'” or choose an example above.':'<small>'+target+' / selected meaning</small><h2>'+a.s[0]+'</h2><div class="terms">'+['Italian','French','German'].map((l,i)=>'<div><small>'+l+'</small>'+a.s[i+3]+'</div>').join('')+'</div>';
+ el('scores').innerHTML=!target?'':[a,b].map(x=>'<div class="row"><b>'+x.s[0]+'</b><span>'+x.score.toFixed(3)+'</span></div><div class="track"><div style="width:'+100*x.score+'%"></div></div>'+(x.hits.length?'<p>Matched '+x.hits.join(' · ')+'</p>':'')).join('');
+}
+for(let x of Object.keys(senses))w.add(new Option(x,x));
+w.onchange=()=>{q.value=senses[w.value][0][1];examples();render()};q.oninput=render;w.onchange();
+</script></html>
